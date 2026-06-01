@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+    href="/static/css/auth.css">
+
+    <link rel="stylesheet"
+    href="/static/css/index1.css">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-visual">
+
+        <div class="overlay"></div>
+
+        <div class="visual-text">
+
+            <h2>Welcome Back</h2>
+
+            <p>Secure access to SmartFlow Dashboard</p>
+
+        </div>
+
+    </div>
+
+    <div class="auth-form-section">
+
+        <div class="form-box">
+
+            <a href="/" class="back-link">
+                ← Home
+            </a>
+
+            <div class="logo">
+                Smart<span>Flow</span>
+            </div>
+
+            <h1>Login</h1>
+
+            <form action="/login" method="POST">
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input type="email"
+                    name="email"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input type="password"
+                    name="password"
+                    required>
+
+                </div>
+
+                <button type="submit" class="auth-btn" >
+               <a href="/templates/index.html"> login </a>
+
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+
+                Don't have an account?
+
+                <a href="/templates/signup.html">Signup</a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

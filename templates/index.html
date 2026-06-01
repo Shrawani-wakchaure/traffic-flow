@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>traffic Core Dashboard</title>
+
+    <link rel="stylesheet"
+        href="/static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Traffic<span>Core</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/templates/user.html">User</a>
+
+            <a href="/templates/index1.html">Home</a>
+
+            <a href="/templates/reports.html">Reports</a>
+
+            <a href="/templates/map.html">Live Map</a>
+
+            
+
+        </div>
+
+    </nav>
+
+    <!-- Dashboard Cards -->
+
+    <div class="features">
+
+        <div class="card">
+
+            <h2>Total Alerts</h2>
+
+            <h1 id="totalAlerts">0</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h2>High Risk</h2>
+
+            <h1 id="highRisk">0</h1>
+
+        </div>
+
+    </div>
+
+    <!-- Chart Section -->
+
+    <div class="chart-container">
+
+        <canvas id="threatChart"></canvas>
+
+    </div>
+
+    <!-- Alert Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Device</th>
+                    <th>Threat</th>
+                    <th>Risk</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="alertTable">
+
+                <tr>
+                    <td>Traffic Signal A</td>
+                    <td>Spoofing Attempt</td>
+                    <td>85</td>
+                </tr>
+
+                <tr>
+                    <td>Sensor B</td>
+                    <td>Repeated Login Failure</td>
+                    <td>65</td>
+                </tr>
+
+                <tr>
+                    <td>Camera C</td>
+                    <td>Malware Activity</td>
+                    <td>92</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const alerts = [
+            {
+                device: "Traffic Signal A",
+                threat: "Spoofing Attempt",
+                risk: 85
+            },
+
+            {
+                device: "Sensor B",
+                threat: "Repeated Login Failure",
+                risk: 65
+            },
+
+            {
+                device: "Camera C",
+                threat: "Malware Activity",
+                risk: 92
+            }
+        ];
+
+        // Dashboard Values
+
+        document.getElementById("totalAlerts").innerText = alerts.length;
+
+        const highRiskCount = alerts.filter(alert => alert.risk > 80).length;
+
+        document.getElementById("highRisk").innerText = highRiskCount;
+
+        // Chart
+
+        const ctx = document.getElementById('threatChart');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: alerts.map(alert => alert.device),
+
+                datasets: [{
+
+                    label: 'Risk Score',
+
+                    data: alerts.map(alert => alert.risk),
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

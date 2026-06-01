@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrafficCore | Reports</title>
+    <link rel="stylesheet" href="/static/css/reports.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">TRAFFIC<span>CORE</span></div>
+            <ul class="nav-links">
+                <a href="/templates/index1.html"><li>Home</li></a>
+                <a href="/templates/index.html"><li>Overview</li></a>
+                <a href="/templates/map.html"><li>Live map</li></a>
+                <a href="/templates/user.html"><li>User</li></a>
+            
+                <li class="active">Reports</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Historical Reports</h1>
+            </header>
+
+            <!-- Aggregated Summary Cards -->
+            <section class="stats-grid">
+                <div class="card">
+                    <span class="label">Total Reports</span>
+                    <span class="value">154</span>
+                </div>
+                <div class="card">
+                    <span class="label">Storage Used</span>
+                    <span class="value">1.2 GB</span>
+                </div>
+                <div class="card">
+                    <span class="label">Avg. Reliability</span>
+                    <span class="value">99.8%</span>
+                </div>
+            </section>
+
+            <!-- Reports Data Table -->
+            <section class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Period</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TR-8821</td>
+                            <td>May 01 - May 07, 2026</td>
+                            <td>PDF</td>
+                            <td><span class="status-badge success">Verified</span></td>
+                            <td><span class="download-link">Download</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TR-8790</td>
+                            <td>April 2026 Monthly</td>
+                            <td>CSV</td>
+                            <td><span class="status-badge success">Verified</span></td>
+                            <td><span class="download-link">Download</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TR-8744</td>
+                            <td>Weekend Peak Audit</td>
+                            <td>JSON</td>
+                            <td><span class="status-badge warning">Archived</span></td>
+                            <td><span class="download-link">Restore</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

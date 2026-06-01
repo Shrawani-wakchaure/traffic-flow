@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficCore | Dashboard</title>
+    <link rel="stylesheet" href="/static/css/user.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">TRAFFIC<span>CORE</span></div>
+            <ul class="nav-links">
+                <!-- All items are now standard external links -->
+                <li><a href="/templates/index1.html" class="nav-item active">Home</a></li>
+                <li><a href="/templates/map.html" class="nav-item">Live Map</a></li>
+                <li><a href="/templates/index.html" class="nav-item">Sensor Data</a></li>
+                <li><a href="/templates/reports.html" class="nav-item">Reports</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header>
+                <h1>Network Overview</h1>
+                <div class="avatar">JS</div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="card">
+                    <h3>Total Volume</h3>
+                    <p class="value">42,890</p>
+                </div>
+                <div class="card">
+                    <h3>Avg. Speed</h3>
+                    <p class="value">54 km/h</p>
+                </div>
+                <div class="card">
+                    <h3>Active Sensors</h3>
+                    <p class="value">128</p>
+                </div>
+                <div class="card">
+                    <h3>System Health</h3>
+                    <p class="value" style="color: var(--success)">Optimal</p>
+                </div>
+            </section>
+
+            <div class="visuals">
+                <div class="chart-container">
+                    <h3>Traffic Flow Trend</h3>
+                    <div class="placeholder-chart">Chart Visualization Area</div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

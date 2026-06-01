@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFlow | Live Traffic Intelligence</title>
+    <link rel="stylesheet" href="/static/css/index1.css">
+    <link rel="stylesheet" href="/static/css/map.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="map-page">
+
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <div class="logo">Smart<span>Flow</span></div>
+        <div class="nav-links">
+            <a href="index1.html"><i class="fas fa-home"></i> Home</a>
+            <a href="#" class="active">Live Map</a>
+            <a href="login.html" class="nav-login">Login</a>
+            <a href="signup.html" class="btn-signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-wrapper">
+        <!-- AI Control Panel (Sidebar) -->
+        <aside class="control-panel">
+            <div class="panel-header">
+                <h2>Traffic Intelligence</h2>
+                <span class="pulse-indicator"></span> LIVE
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <small>Active Sensors</small>
+                    <div class="value">12,842</div>
+                </div>
+                <div class="stat-card">
+                    <small>AI Optimization</small>
+                    <div class="value" style="color: #00f2ff;">Active</div>
+                </div>
+            </div>
+
+            <div class="feed-container">
+                <h3>Regional Alerts</h3>
+                <div class="feed-item critical">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="feed-text">
+                        <strong>Bridge St. Blockage</strong>
+                        <p>AI rerouting 450 vehicles...</p>
+                    </div>
+                </div>
+                <div class="feed-item success">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feed-text">
+                        <strong>Main Expressway</strong>
+                        <p>Flow optimized. Avg speed +15mph</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="index.html" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i> Return to Homepage
+            </a>
+        </aside>
+
+        <!-- Map Section -->
+        <section class="map-viewport">
+            <!-- Map Overlay UI -->
+            <div class="map-ui-top">
+                <div class="map-legend-pill">
+                    <span class="dot green"></span> Smooth
+                    <span class="dot orange"></span> Slow
+                    <span class="dot red"></span> Congested
+                </div>
+            </div>
+
+            <!-- The Map Iframe -->
+            <div class="map-wrapper">
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-74.05%2C40.69%2C-73.91%2C40.75&amp;layer=mapnik">
+                </iframe>
+            </div>
+
+            <!-- Aesthetic Overlay -->
+            <div class="vignette"></div>
+            <div class="scan-line"></div>
+        </section>
+    </main>
+
+</body>
+</html>

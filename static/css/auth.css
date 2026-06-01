@@ -1,0 +1,156 @@
+.auth-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background: #0a0b10;
+}
+
+/* Visual Panel */
+.auth-visual {
+    flex: 1;
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1000&q=80'); /* City architecture */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+}
+
+.auth-visual .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, #0a0b10, rgba(0, 242, 255, 0.2));
+}
+
+.visual-text {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.visual-text h2 { font-size: 2.5rem; margin-bottom: 10px; }
+
+/* Form Panel */
+.auth-form-section {
+    width: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0b10;
+    padding: 40px;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 30px;
+}
+
+.form-box h1 { font-size: 2rem; margin: 10px 0; }
+.subtitle { color: #888; margin-bottom: 30px; font-size: 0.9rem; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 0.8rem; margin-bottom: 8px; color: #ccc; }
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #16171d;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.input-group input:focus { border-color: #00f2ff; }
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: #00f2ff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-btn:hover { background: #00d1db; transform: translateY(-2px); }
+
+.separator {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+}
+
+.separator::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0; width: 100%; height: 1px;
+    background: #333;
+}
+
+.separator span {
+    background: #0a0b10;
+    padding: 0 15px;
+    position: relative;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 10px;
+    background: #16171d;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth-footer { text-align: center; color: #888; font-size: 0.9rem; }
+.auth-footer a { color: #00f2ff; text-decoration: none; }
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .auth-visual { display: none; }
+    .auth-form-section { width: 100%; }
+}
+
+a {
+    text-decoration: none;   /* removes underline */
+    color: inherit;          /* keeps same color as parent */
+}
+
+/* optional: control visited link color */
+a:visited {
+    color: inherit;
+}
+
+/* optional: remove hover underline behavior too */
+a:hover {
+    text-decoration: blue;
+    font-size: 120%;
+}

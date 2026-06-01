@@ -1,0 +1,19 @@
+[
+    {
+        "device": "Traffic Signal A",
+        "threat": "Spoofing Attempt",
+        "risk": 85
+    },
+
+    {
+        "device": "Sensor B",
+        "threat": "Repeated Login Failure",
+        "risk": 65
+    },
+
+    {
+        "device": "Camera C",
+        "threat": "Malware Activity",
+        "risk": 92
+    }
+]
