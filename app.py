@@ -503,4 +503,4 @@ if __name__ == "__main__":
     print(f"Server running locally at: http://127.0.0.1:{port}")
     print("Default Login: admin@gmail.com / 1234")
     print("==================================================")
-    app.run(host="0.0.0.0", port=port, debug=False)
+    app.run(host="0.0.0.0", port=port, debug=True, use_reloader=False)

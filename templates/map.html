@@ -8,23 +8,51 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Leaflet Map CSS & JS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet Open Map Library (100% Free & Open Source - No API Key Needed) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
     <style>
+        .map-viewport {
+            flex-grow: 1;
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+        }
+
         #leafletMap {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
+            background: #111420;
+            z-index: 1;
+        }
+
+        #iframeMapContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: none;
             background: #050508;
+        }
+        #iframeMapContainer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: brightness(0.85) contrast(1.1);
         }
 
         .leaflet-popup-content-wrapper {
             background: #0f111d;
             color: #fff;
-            border: 1px solid rgba(0, 242, 255, 0.3);
+            border: 1px solid rgba(0, 242, 255, 0.4);
             border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
         }
         .leaflet-popup-tip {
             background: #0f111d;
@@ -44,22 +72,66 @@
             cursor: pointer;
             transition: transform 0.2s;
         }
-        .marker-pin:hover { transform: scale(1.2); }
+        .marker-pin:hover { transform: scale(1.25); }
         .pin-normal { background: #2ed573; color: #2ed573; }
         .pin-warning { background: #ffa502; color: #ffa502; }
         .pin-critical { background: #ff4757; color: #ff4757; animation: alert-pulse 1.5s infinite; }
 
         @keyframes alert-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.8); }
+            70% { box-shadow: 0 0 0 16px rgba(255, 71, 87, 0); }
             100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        .map-controls-panel {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            z-index: 500;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-btn {
+            background: rgba(15, 17, 29, 0.9);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .map-btn:hover, .map-btn.active {
+            border-color: #00f2ff;
+            color: #00f2ff;
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        .no-api-key-badge {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            color: #4ade80;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(8px);
         }
 
         .feed-container {
             flex-grow: 1;
             overflow-y: auto;
-            max-height: calc(100vh - 380px);
-            margin-bottom: 20px;
+            max-height: calc(100vh - 430px);
+            margin-bottom: 15px;
         }
         .feed-item {
             cursor: pointer;
@@ -67,6 +139,17 @@
         }
         .feed-item:hover {
             background: rgba(0, 242, 255, 0.08);
+        }
+
+        .city-select-box {
+            background: #111422;
+            border: 1px solid #2d3748;
+            color: #00f2ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            outline: none;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -98,6 +181,24 @@
             <div class="panel-header">
                 <h2>Traffic Intelligence Grid</h2>
                 <span class="pulse-indicator"></span> LIVE
+            </div>
+
+            <!-- City Location Switcher -->
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 0.75rem; color: #94a3b8; display: block; margin-bottom: 6px;">
+                    <i class="fas fa-globe"></i> Switch City Grid (No API Key):
+                </label>
+                <div style="display: flex; gap: 8px;">
+                    <select id="citySelect" class="city-select-box" onchange="changeCity(this.value)" style="flex-grow: 1;">
+                        <option value="nyc">🗽 New York City (Manhattan Grid)</option>
+                        <option value="mumbai">🇮🇳 Mumbai (Sea Link &amp; BKC)</option>
+                        <option value="tokyo">🗼 Tokyo (Shibuya &amp; Shinjuku)</option>
+                        <option value="london">🇬🇧 London (Central Corridor)</option>
+                    </select>
+                    <button class="map-btn" title="Random City" onclick="randomizeCity()">
+                        <i class="fas fa-shuffle"></i> Random
+                    </button>
+                </div>
             </div>
 
             <div class="stats-grid">
@@ -135,15 +236,40 @@
 
         <!-- Interactive Map Section -->
         <section class="map-viewport">
+            <!-- Top Map Badges & Layer Switcher -->
             <div class="map-ui-top">
-                <div class="map-legend-pill">
+                <div class="no-api-key-badge">
+                    <i class="fas fa-unlock-keyhole"></i> 100% Free Open Map • Zero API Key Required
+                </div>
+                <div class="map-legend-pill" style="margin-top: 10px;">
                     <span class="dot green"></span> Normal Flow
                     <span class="dot orange"></span> Telemetry Warning
                     <span class="dot red"></span> Cyber Threat Detected
                 </div>
             </div>
 
+            <div class="map-controls-panel">
+                <button class="map-btn active" id="btnOsm" onclick="setTileLayer('osm')">
+                    <i class="fas fa-map"></i> Street Map
+                </button>
+                <button class="map-btn" id="btnDark" onclick="setTileLayer('dark')">
+                    <i class="fas fa-moon"></i> Cyber Dark
+                </button>
+                <button class="map-btn" id="btnSat" onclick="setTileLayer('satellite')">
+                    <i class="fas fa-satellite"></i> Satellite
+                </button>
+                <button class="map-btn" id="btnIframe" onclick="toggleIframeMap()">
+                    <i class="fas fa-window-maximize"></i> Embed Mode
+                </button>
+            </div>
+
+            <!-- Leaflet Interactive Map -->
             <div id="leafletMap"></div>
+
+            <!-- Direct Iframe Fallback Container (OpenStreetMap Embed - No API key) -->
+            <div id="iframeMapContainer">
+                <iframe id="osmIframe" src="https://www.openstreetmap.org/export/embed.html?bbox=-74.05%2C40.69%2C-73.91%2C40.75&amp;layer=mapnik"></iframe>
+            </div>
 
             <div class="vignette"></div>
         </section>
@@ -151,80 +277,226 @@
 
     <script>
         let map = null;
+        let currentTileLayer = null;
         let markers = {};
+        let isIframeActive = false;
+
+        // City Presets (All work with OpenStreetMap - 100% Zero API Key)
+        const CITIES = {
+            nyc: {
+                name: "New York City",
+                lat: 40.7520,
+                lng: -73.9820,
+                zoom: 13,
+                iframeBbox: "-74.05%2C40.69%2C-73.91%2C40.75",
+                nodes: [
+                    { id: "SIG-A101", name: "Traffic Signal A", intersection: "5th Ave & 42nd St", type: "TRAFFIC_LIGHT", lat: 40.7527, lng: -73.9818 },
+                    { id: "SEN-B204", name: "Sensor B", intersection: "FDR Drive & E 34th St", type: "FLOW_SENSOR", lat: 40.7420, lng: -73.9710 },
+                    { id: "CAM-C309", name: "Camera C", intersection: "Times Square Crossing", type: "SURVEILLANCE_CAMERA", lat: 40.7580, lng: -73.9855 },
+                    { id: "RAD-D412", name: "Radar D", intersection: "West Side Hwy & 14th St", type: "SPEED_RADAR", lat: 40.7410, lng: -74.0090 },
+                    { id: "SIG-E515", name: "Signal E", intersection: "Brooklyn Bridge Approach", type: "TRAFFIC_LIGHT", lat: 40.7128, lng: -74.0060 }
+                ]
+            },
+            mumbai: {
+                name: "Mumbai",
+                lat: 19.0550,
+                lng: 72.8450,
+                zoom: 13,
+                iframeBbox: "72.80%2C18.95%2C72.92%2C19.12",
+                nodes: [
+                    { id: "SIG-A101", name: "Signal A (Worli Junction)", intersection: "Bandra-Worli Sea Link Toll", type: "TRAFFIC_LIGHT", lat: 19.0220, lng: 72.8180 },
+                    { id: "SEN-B204", name: "Sensor B (BKC Hub)", intersection: "Bandra Kurla Complex Gate 1", type: "FLOW_SENSOR", lat: 19.0650, lng: 72.8680 },
+                    { id: "CAM-C309", name: "Camera C (CST Plaza)", intersection: "Chhatrapati Shivaji Terminal", type: "SURVEILLANCE_CAMERA", lat: 18.9400, lng: 72.8350 },
+                    { id: "RAD-D412", name: "Radar D (WEH Expressway)", intersection: "Western Express Hwy Santacruz", type: "SPEED_RADAR", lat: 19.0820, lng: 72.8520 },
+                    { id: "SIG-E515", name: "Signal E (Marine Drive)", intersection: "Nariman Point Promenade", type: "TRAFFIC_LIGHT", lat: 18.9260, lng: 72.8220 }
+                ]
+            },
+            tokyo: {
+                name: "Tokyo",
+                lat: 35.6680,
+                lng: 139.7120,
+                zoom: 13,
+                iframeBbox: "139.65%2C35.63%2C139.77%2C35.71",
+                nodes: [
+                    { id: "SIG-A101", name: "Signal A (Shibuya)", intersection: "Shibuya Crossing Main", type: "TRAFFIC_LIGHT", lat: 35.6595, lng: 139.7005 },
+                    { id: "SEN-B204", name: "Sensor B (Shinjuku)", intersection: "Shinjuku South Gate Expressway", type: "FLOW_SENSOR", lat: 35.6890, lng: 139.7000 },
+                    { id: "CAM-C309", name: "Camera C (Roppongi)", intersection: "Roppongi Hills Junction", type: "SURVEILLANCE_CAMERA", lat: 35.6628, lng: 139.7314 },
+                    { id: "RAD-D412", name: "Radar D (Ginza)", intersection: "Ginza 4-Chome Crossing", type: "SPEED_RADAR", lat: 35.6719, lng: 139.7650 },
+                    { id: "SIG-E515", name: "Signal E (Tokyo Bay)", intersection: "Rainbow Bridge Approach", type: "TRAFFIC_LIGHT", lat: 35.6366, lng: 139.7631 }
+                ]
+            },
+            london: {
+                name: "London",
+                lat: 51.5074,
+                lng: -0.1278,
+                zoom: 13,
+                iframeBbox: "-0.18%2C51.48%2C-0.08%2C51.53",
+                nodes: [
+                    { id: "SIG-A101", name: "Signal A (Piccadilly)", intersection: "Piccadilly Circus Crossing", type: "TRAFFIC_LIGHT", lat: 51.5100, lng: -0.1340 },
+                    { id: "SEN-B204", name: "Sensor B (Westminster)", intersection: "Westminster Bridge South", type: "FLOW_SENSOR", lat: 51.5005, lng: -0.1215 },
+                    { id: "CAM-C309", name: "Camera C (Tower Bridge)", intersection: "Tower Bridge Northern Ramp", type: "SURVEILLANCE_CAMERA", lat: 51.5055, lng: -0.0754 },
+                    { id: "RAD-D412", name: "Radar D (Oxford St)", intersection: "Oxford Circus Corridor", type: "SPEED_RADAR", lat: 51.5152, lng: -0.1419 },
+                    { id: "SIG-E515", name: "Signal E (Canary Wharf)", intersection: "Limehouse Link West", type: "TRAFFIC_LIGHT", lat: 51.5110, lng: -0.0350 }
+                ]
+            }
+        };
+
+        let currentCityKey = "nyc";
+
+        // Free Tile Providers (ZERO API KEY REQUIRED)
+        const TILE_PROVIDERS = {
+            // 1. Official OpenStreetMap (Standard Street Map - 100% Free, No Key)
+            osm: {
+                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                options: {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }
+            },
+            // 2. CartoDB Dark Matter (Cyber Dark - Free, No Key)
+            dark: {
+                url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                options: {
+                    maxZoom: 19,
+                    subdomains: 'abcd',
+                    attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+                }
+            },
+            // 3. Esri World Imagery (Satellite - Free, No Key)
+            satellite: {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                options: {
+                    maxZoom: 19,
+                    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+                }
+            }
+        };
 
         document.addEventListener("DOMContentLoaded", function() {
-            initMap();
-            loadMapNodes();
+            initLeaflet();
             loadMapAlerts();
-            setInterval(loadMapNodes, 3500);
             setInterval(loadMapAlerts, 3500);
+
+            // Re-render map size after brief delay to avoid any rendering bugs
+            setTimeout(() => {
+                if (map) map.invalidateSize();
+            }, 300);
+            window.addEventListener('resize', () => {
+                if (map) map.invalidateSize();
+            });
         });
 
-        function initMap() {
-            // Center around NYC Manhattan traffic corridor
+        function initLeaflet() {
+            const city = CITIES[currentCityKey];
             map = L.map('leafletMap', {
-                center: [40.7420, -73.9850],
-                zoom: 13,
+                center: [city.lat, city.lng],
+                zoom: city.zoom,
                 zoomControl: true
             });
 
-            // CartoDB Dark Matter tiles for cyber-SOC aesthetic
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-                subdomains: 'abcd',
-                maxZoom: 19
-            }).addTo(map);
+            // Set default tile layer to OpenStreetMap Standard (Guaranteed free, no API key)
+            setTileLayer('osm');
+            renderCityMarkers(city);
         }
 
-        async function loadMapNodes() {
-            try {
-                const res = await fetch('/api/map/nodes');
-                if (!res.ok) return;
-                const data = await res.json();
-                const nodes = data.nodes || [];
+        function setTileLayer(providerKey) {
+            if (!map) return;
+            const provider = TILE_PROVIDERS[providerKey] || TILE_PROVIDERS.osm;
 
-                nodes.forEach(node => {
-                    let pinClass = "pin-normal";
-                    let iconName = "fa-traffic-light";
-                    if (node.status === "CRITICAL") pinClass = "pin-critical";
-                    else if (node.status === "WARNING") pinClass = "pin-warning";
+            if (currentTileLayer) {
+                map.removeLayer(currentTileLayer);
+            }
 
-                    if (node.type === "SURVEILLANCE_CAMERA") iconName = "fa-video";
-                    else if (node.type === "FLOW_SENSOR") iconName = "fa-wifi";
-                    else if (node.type === "SPEED_RADAR") iconName = "fa-gauge";
+            currentTileLayer = L.tileLayer(provider.url, provider.options).addTo(map);
 
-                    const customIcon = L.divIcon({
-                        className: 'custom-div-icon',
-                        html: `<div class="marker-pin ${pinClass}"><i class="fas ${iconName}" style="color: #fff;"></i></div>`,
-                        iconSize: [32, 32],
-                        iconAnchor: [16, 16]
-                    });
+            // Update button styles
+            document.querySelectorAll('.map-controls-panel .map-btn').forEach(b => b.classList.remove('active'));
+            if (providerKey === 'osm') document.getElementById('btnOsm')?.classList.add('active');
+            else if (providerKey === 'dark') document.getElementById('btnDark')?.classList.add('active');
+            else if (providerKey === 'satellite') document.getElementById('btnSat')?.classList.add('active');
+        }
 
-                    const popupContent = `
-                        <div style="font-family: sans-serif; font-size: 13px; line-height: 1.5;">
-                            <strong style="color: #00f2ff; font-size: 14px;">${node.name} (${node.id})</strong><br>
-                            <span style="color: #94a3b8;">${node.intersection}</span>
-                            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 6px 0;">
-                            <strong>Status:</strong> <span style="color: ${node.status_color}; font-weight: bold;">${node.status}</span><br>
-                            <strong>Threat:</strong> ${node.threat}<br>
-                            <strong>Speed:</strong> ${node.speed} km/h | <strong>Volume:</strong> ${node.volume} vpm<br>
-                            <strong>Risk Index:</strong> ${node.risk}%<br>
-                            <small style="color: #64748b;">Telemetry: ${node.last_updated}</small>
-                        </div>
-                    `;
+        function renderCityMarkers(city) {
+            // Clear existing markers
+            Object.values(markers).forEach(m => map.removeLayer(m));
+            markers = {};
 
-                    if (markers[node.id]) {
-                        markers[node.id].setIcon(customIcon);
-                        markers[node.id].setPopupContent(popupContent);
-                    } else {
-                        const marker = L.marker([node.lat, node.lng], { icon: customIcon }).addTo(map);
-                        marker.bindPopup(popupContent);
-                        markers[node.id] = marker;
-                    }
+            city.nodes.forEach(node => {
+                let pinClass = "pin-normal";
+                let iconName = "fa-traffic-light";
+
+                if (node.type === "SURVEILLANCE_CAMERA") iconName = "fa-video";
+                else if (node.type === "FLOW_SENSOR") iconName = "fa-wifi";
+                else if (node.type === "SPEED_RADAR") iconName = "fa-gauge";
+
+                const customIcon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div class="marker-pin ${pinClass}" id="pin-${node.id}"><i class="fas ${iconName}" style="color: #fff;"></i></div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
                 });
-            } catch (e) {
-                console.error("Map nodes error:", e);
+
+                const popupContent = `
+                    <div style="font-family: sans-serif; font-size: 13px; line-height: 1.5; min-width: 180px;">
+                        <strong style="color: #00f2ff; font-size: 14px;">${node.name}</strong><br>
+                        <span style="color: #94a3b8;">${node.intersection}</span>
+                        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 6px 0;">
+                        <strong>Device ID:</strong> <code>${node.id}</code><br>
+                        <strong>City:</strong> ${city.name}<br>
+                        <strong>Status:</strong> <span id="pop-status-${node.id}" style="color: #2ed573; font-weight: bold;">ACTIVE</span><br>
+                        <small style="color: #64748b;">Zero API Key Open Map Layer</small>
+                    </div>
+                `;
+
+                const marker = L.marker([node.lat, node.lng], { icon: customIcon }).addTo(map);
+                marker.bindPopup(popupContent);
+                markers[node.id] = marker;
+            });
+        }
+
+        function changeCity(cityKey) {
+            if (!CITIES[cityKey]) return;
+            currentCityKey = cityKey;
+            const city = CITIES[cityKey];
+
+            // Update iframe src
+            const iframe = document.getElementById('osmIframe');
+            if (iframe) {
+                iframe.src = `https://www.openstreetmap.org/export/embed.html?bbox=${city.iframeBbox}&amp;layer=mapnik`;
+            }
+
+            if (map) {
+                map.flyTo([city.lat, city.lng], city.zoom, { duration: 1.2 });
+                renderCityMarkers(city);
+                setTimeout(() => map.invalidateSize(), 300);
+            }
+        }
+
+        function randomizeCity() {
+            const keys = Object.keys(CITIES);
+            const filtered = keys.filter(k => k !== currentCityKey);
+            const randomKey = filtered[Math.floor(Math.random() * filtered.length)];
+            document.getElementById('citySelect').value = randomKey;
+            changeCity(randomKey);
+        }
+
+        function toggleIframeMap() {
+            isIframeActive = !isIframeActive;
+            const iframeContainer = document.getElementById('iframeMapContainer');
+            const leafletContainer = document.getElementById('leafletMap');
+            const btn = document.getElementById('btnIframe');
+
+            if (isIframeActive) {
+                iframeContainer.style.display = 'block';
+                leafletContainer.style.display = 'none';
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-layer-group"></i> Interactive Map';
+            } else {
+                iframeContainer.style.display = 'none';
+                leafletContainer.style.display = 'block';
+                btn.classList.remove('active');
+                btn.innerHTML = '<i class="fas fa-window-maximize"></i> Embed Mode';
+                if (map) map.invalidateSize();
             }
         }
 
@@ -256,32 +528,44 @@
                         const isCritical = a.risk >= 80 || a.ai_severity === "CRITICAL";
                         const icon = isCritical ? 'fa-triangle-exclamation' : 'fa-check-circle';
                         const itemClass = isCritical ? 'critical' : 'success';
-                        const lat = a.location ? a.location.lat : null;
-                        const lng = a.location ? a.location.lng : null;
+                        const devId = a.device_id || "SIG-A101";
 
                         return `
-                            <div class="feed-item ${itemClass}" onclick="panToLocation(${lat}, ${lng}, '${a.device_id}')">
+                            <div class="feed-item ${itemClass}" onclick="focusOnDevice('${devId}')">
                                 <i class="fas ${icon}"></i>
                                 <div class="feed-text">
                                     <strong>${a.device || 'Traffic Node'} - ${a.threat}</strong>
-                                    <p>${a.intersection || 'Corridor'} | Risk: ${a.risk}% (${a.speed || 50} km/h)</p>
-                                    <small style="color: #64748b;">${a.timestamp_str || ''}</small>
+                                    <p>${a.intersection || 'Metropolitan Grid'} | Risk: ${a.risk}% (${a.speed || 50} km/h)</p>
+                                    <small style="color: #64748b;">${a.timestamp_str || 'Recently'}</small>
                                 </div>
                             </div>
                         `;
                     }).join('');
+
+                    // Dynamically update pin colors based on latest alerts
+                    const latestByDev = {};
+                    alerts.forEach(a => {
+                        if (a.device_id) latestByDev[a.device_id] = a;
+                    });
+
+                    Object.keys(latestByDev).forEach(devId => {
+                        const a = latestByDev[devId];
+                        const pinEl = document.getElementById(`pin-${devId}`);
+                        if (pinEl) {
+                            pinEl.className = 'marker-pin ' + (a.risk >= 80 ? 'pin-critical' : a.risk >= 60 ? 'pin-warning' : 'pin-normal');
+                        }
+                    });
                 }
             } catch (e) {
                 console.error("Map alerts error:", e);
             }
         }
 
-        function panToLocation(lat, lng, deviceId) {
-            if (lat && lng && map) {
-                map.flyTo([lat, lng], 16, { duration: 1.2 });
-                if (markers[deviceId]) {
-                    markers[deviceId].openPopup();
-                }
+        function focusOnDevice(deviceId) {
+            if (markers[deviceId] && map) {
+                const latLng = markers[deviceId].getLatLng();
+                map.flyTo(latLng, 16, { duration: 1.0 });
+                markers[deviceId].openPopup();
             }
         }
     </script>
