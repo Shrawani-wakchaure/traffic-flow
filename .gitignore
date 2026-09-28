@@ -21,3 +21,6 @@ ENV/
 
 # Project logs and state
 data/test*.json
+data/logs.json
+data/blockchain.json
+data/users.json
