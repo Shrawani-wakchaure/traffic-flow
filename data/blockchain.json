@@ -1,0 +1,650 @@
+{
+    "difficulty": 2,
+    "chain": [
+        {
+            "index": 0,
+            "timestamp": 1790591222.625112,
+            "timestamp_str": "2026-09-28 15:57:02",
+            "transactions": [
+                {
+                    "type": "GENESIS",
+                    "message": "TrafficCore Decentralized Security Ledger Initialized",
+                    "timestamp": 1790591222.62511,
+                    "node": "CENTRAL-CONTROLLER-01"
+                }
+            ],
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "nonce": 0,
+            "hash": "cb0d66c3caa955468fcd3689ee663d1c0359d4f17e0e9d93c2259b81af2a74fb"
+        },
+        {
+            "index": 1,
+            "timestamp": 1790591822.692634,
+            "timestamp_str": "2026-09-28 16:07:02",
+            "transactions": [
+                {
+                    "device": "Traffic Signal A",
+                    "threat": "GPS Spoofing Attack",
+                    "risk": 91,
+                    "speed": 140.0,
+                    "volume": 20,
+                    "packet_rate": 300,
+                    "auth_failures": 5,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Isolate signal controller. Re-synchronize cryptographic GPS epoch timestamps.",
+                    "ai_score": 0.1465,
+                    "timestamp": 1790591822.692578,
+                    "timestamp_str": "2026-09-28 16:07:02",
+                    "tx_hash": "4bf52afa4d1476c4d6854023cb9dbb6466b364e4237a9d1c9d9fc57a2eeacc4e"
+                }
+            ],
+            "previous_hash": "cb0d66c3caa955468fcd3689ee663d1c0359d4f17e0e9d93c2259b81af2a74fb",
+            "nonce": 943,
+            "hash": "002be620a646f63510fd434d3b6390fbf18db0347a7bdf6ebd74d900c24a4b00"
+        },
+        {
+            "index": 2,
+            "timestamp": 1790591822.701878,
+            "timestamp_str": "2026-09-28 16:07:02",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 66.9,
+                    "volume": 45,
+                    "packet_rate": 107,
+                    "auth_failures": 6,
+                    "threat": "Malware Injection",
+                    "threat_type": "MALWARE",
+                    "risk": 95,
+                    "timestamp": 1790591822.681251,
+                    "timestamp_str": "2026-09-28 16:07:02",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Trigger remote firmware signature verification. Quarantine device node immediately.",
+                    "ai_score": -0.0164,
+                    "tx_hash": "257e3cc8814b1c8fbb1cf5ca504beca31aabfcb7eba340de7dd57c49610d4338"
+                }
+            ],
+            "previous_hash": "002be620a646f63510fd434d3b6390fbf18db0347a7bdf6ebd74d900c24a4b00",
+            "nonce": 452,
+            "hash": "005f5e3c772263da947f32c9c49a2d5a58ab9051c478b407373f08382b2a60cd"
+        },
+        {
+            "index": 3,
+            "timestamp": 1790591867.964896,
+            "timestamp_str": "2026-09-28 16:07:47",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 66.9,
+                    "volume": 45,
+                    "packet_rate": 107,
+                    "auth_failures": 6,
+                    "threat": "Malware Injection",
+                    "threat_type": "MALWARE",
+                    "risk": 95,
+                    "timestamp": 1790591822.681251,
+                    "timestamp_str": "2026-09-28 16:07:02",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Trigger remote firmware signature verification. Quarantine device node immediately.",
+                    "ai_score": -0.0164,
+                    "tx_hash": "257e3cc8814b1c8fbb1cf5ca504beca31aabfcb7eba340de7dd57c49610d4338"
+                },
+                {
+                    "device_id": "SIG-A101",
+                    "device": "Traffic Signal A",
+                    "intersection": "5th Ave & 42nd St",
+                    "device_type": "TRAFFIC_LIGHT",
+                    "location": {
+                        "lat": 40.7527,
+                        "lng": -73.9818
+                    },
+                    "speed": 37.5,
+                    "volume": 34,
+                    "packet_rate": 69,
+                    "auth_failures": 16,
+                    "threat": "Repeated Authentication Failure",
+                    "threat_type": "AUTH_FAILURE",
+                    "risk": 64,
+                    "timestamp": 1790591859.713771,
+                    "timestamp_str": "2026-09-28 16:07:39",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "HIGH",
+                    "ai_severity_color": "#f97316",
+                    "ai_recommendation": "Enforce temporary lockout. Rotate MQTT mTLS device certificates.",
+                    "ai_score": -0.0562,
+                    "tx_hash": "df680765d88079506c2291e2dc9dceaf27968c0778fefaea3db981e572e7251d"
+                },
+                {
+                    "device_id": "SEN-B204",
+                    "device": "Sensor B",
+                    "intersection": "FDR Drive & E 34th St",
+                    "device_type": "FLOW_SENSOR",
+                    "location": {
+                        "lat": 40.742,
+                        "lng": -73.971
+                    },
+                    "speed": 59.1,
+                    "volume": 25,
+                    "packet_rate": 102,
+                    "auth_failures": 0,
+                    "threat": "Normal Flow Telemetry",
+                    "threat_type": "NORMAL",
+                    "risk": 17,
+                    "timestamp": 1790591863.938415,
+                    "timestamp_str": "2026-09-28 16:07:43",
+                    "mqtt_published": true,
+                    "ai_anomaly": false,
+                    "ai_severity": "LOW",
+                    "ai_severity_color": "#22c55e",
+                    "ai_recommendation": "Normal operating parameters. Continue continuous telemetry surveillance.",
+                    "ai_score": -0.0957,
+                    "tx_hash": "51be9810a6ac7027e370c08082ad59501e2e9006ce8f1eec44a040da09e900af"
+                },
+                {
+                    "device_id": "SIG-E515",
+                    "device": "Signal E",
+                    "intersection": "Brooklyn Bridge Approach",
+                    "device_type": "TRAFFIC_LIGHT",
+                    "location": {
+                        "lat": 40.7128,
+                        "lng": -74.006
+                    },
+                    "speed": 59.1,
+                    "volume": 48,
+                    "packet_rate": 856,
+                    "auth_failures": 9,
+                    "threat": "Botnet DDoS Activity",
+                    "threat_type": "BOTNET",
+                    "risk": 80,
+                    "timestamp": 1790591867.952325,
+                    "timestamp_str": "2026-09-28 16:07:47",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Apply perimeter rate-limiting (QoS) on IoT gateway. Block abusive IP CIDR subnet.",
+                    "ai_score": 0.0375,
+                    "tx_hash": "b750b52809d9beb152e31238e8b1c0424e76d4f2986d3f063b91c348297470c8"
+                }
+            ],
+            "previous_hash": "005f5e3c772263da947f32c9c49a2d5a58ab9051c478b407373f08382b2a60cd",
+            "nonce": 126,
+            "hash": "00bfff8a2487816d9035f0711532db1b28fa8b8e83e74324e3c8479fcae80636"
+        },
+        {
+            "index": 4,
+            "timestamp": 1790591871.982909,
+            "timestamp_str": "2026-09-28 16:07:51",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 65.0,
+                    "volume": 47,
+                    "packet_rate": 926,
+                    "auth_failures": 7,
+                    "threat": "Botnet DDoS Activity",
+                    "threat_type": "BOTNET",
+                    "risk": 96,
+                    "timestamp": 1790591871.9761448,
+                    "timestamp_str": "2026-09-28 16:07:51",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Apply perimeter rate-limiting (QoS) on IoT gateway. Block abusive IP CIDR subnet.",
+                    "ai_score": 0.0816,
+                    "tx_hash": "87ff321a78429ad669d85aa044abc2a9ed0069aa31a14c00d34ead0a8992cc9c"
+                }
+            ],
+            "previous_hash": "00bfff8a2487816d9035f0711532db1b28fa8b8e83e74324e3c8479fcae80636",
+            "nonce": 49,
+            "hash": "00fe7abe0a05b7a8596ab50b66e0593dfadc559727b0dd9f7564ea312a439799"
+        },
+        {
+            "index": 5,
+            "timestamp": 1790591876.006986,
+            "timestamp_str": "2026-09-28 16:07:56",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 66.8,
+                    "volume": 54,
+                    "packet_rate": 97,
+                    "auth_failures": 13,
+                    "threat": "Malware Injection",
+                    "threat_type": "MALWARE",
+                    "risk": 99,
+                    "timestamp": 1790591875.9894989,
+                    "timestamp_str": "2026-09-28 16:07:55",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Trigger remote firmware signature verification. Quarantine device node immediately.",
+                    "ai_score": 0.0126,
+                    "tx_hash": "dbbd9f8331ce64be3f676b40b7b4e013dbd8ed62e697ed7fc8738eb99430b044"
+                }
+            ],
+            "previous_hash": "00fe7abe0a05b7a8596ab50b66e0593dfadc559727b0dd9f7564ea312a439799",
+            "nonce": 371,
+            "hash": "002f96ec281725afb341f4740b8776b196b97c8fdbed154c2a172e8bbf1bdf05"
+        },
+        {
+            "index": 6,
+            "timestamp": 1790591888.083183,
+            "timestamp_str": "2026-09-28 16:08:08",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 57.8,
+                    "volume": 17,
+                    "packet_rate": 50,
+                    "auth_failures": 15,
+                    "threat": "Repeated Authentication Failure",
+                    "threat_type": "AUTH_FAILURE",
+                    "risk": 75,
+                    "timestamp": 1790591880.0188842,
+                    "timestamp_str": "2026-09-28 16:08:00",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "HIGH",
+                    "ai_severity_color": "#f97316",
+                    "ai_recommendation": "Enforce temporary lockout. Rotate MQTT mTLS device certificates.",
+                    "ai_score": -0.0155,
+                    "tx_hash": "40824692454bf0fb953778b785681c7985890159ec07d6206b1c45fc880fccca"
+                },
+                {
+                    "device_id": "RAD-D412",
+                    "device": "Radar D",
+                    "intersection": "West Side Highway & 14th St",
+                    "device_type": "SPEED_RADAR",
+                    "location": {
+                        "lat": 40.741,
+                        "lng": -74.009
+                    },
+                    "speed": 70.9,
+                    "volume": 56,
+                    "packet_rate": 60,
+                    "auth_failures": 3,
+                    "threat": "Spoofing Attempt",
+                    "threat_type": "SPOOFING",
+                    "risk": 78,
+                    "timestamp": 1790591884.0341492,
+                    "timestamp_str": "2026-09-28 16:08:04",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "HIGH",
+                    "ai_severity_color": "#f97316",
+                    "ai_recommendation": "Isolate signal controller. Re-synchronize cryptographic GPS epoch timestamps.",
+                    "ai_score": -0.0211,
+                    "tx_hash": "2e718d369350153f5ae8e64e7da1b57c7ad49357d3636382408c982e438e2f3d"
+                },
+                {
+                    "device_id": "RAD-D412",
+                    "device": "Radar D",
+                    "intersection": "West Side Highway & 14th St",
+                    "device_type": "SPEED_RADAR",
+                    "location": {
+                        "lat": 40.741,
+                        "lng": -74.009
+                    },
+                    "speed": 55.3,
+                    "volume": 52,
+                    "packet_rate": 923,
+                    "auth_failures": 7,
+                    "threat": "Botnet DDoS Activity",
+                    "threat_type": "BOTNET",
+                    "risk": 98,
+                    "timestamp": 1790591888.066865,
+                    "timestamp_str": "2026-09-28 16:08:08",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Apply perimeter rate-limiting (QoS) on IoT gateway. Block abusive IP CIDR subnet.",
+                    "ai_score": 0.0721,
+                    "tx_hash": "d5bbaa697c8aa94a051e46b2292db4a34cc5337452c11251db13c397a93ad96e"
+                }
+            ],
+            "previous_hash": "002f96ec281725afb341f4740b8776b196b97c8fdbed154c2a172e8bbf1bdf05",
+            "nonce": 440,
+            "hash": "0012e27dce0b4f17d7309155f800c10188bad89d6b2a14bc01198db0b2ab2ccd"
+        },
+        {
+            "index": 7,
+            "timestamp": 1790591892.110683,
+            "timestamp_str": "2026-09-28 16:08:12",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 67.2,
+                    "volume": 45,
+                    "packet_rate": 905,
+                    "auth_failures": 11,
+                    "threat": "Botnet DDoS Activity",
+                    "threat_type": "BOTNET",
+                    "risk": 85,
+                    "timestamp": 1790591892.095664,
+                    "timestamp_str": "2026-09-28 16:08:12",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Apply perimeter rate-limiting (QoS) on IoT gateway. Block abusive IP CIDR subnet.",
+                    "ai_score": 0.081,
+                    "tx_hash": "3078cdc53f4dba05a750c11bcfc3f5334ac228da471aef2c23f0ef0325a888e1"
+                }
+            ],
+            "previous_hash": "0012e27dce0b4f17d7309155f800c10188bad89d6b2a14bc01198db0b2ab2ccd",
+            "nonce": 263,
+            "hash": "00d06f31652157c1b3fef347b7166cae5a1ac01ba581811a4e8976797d7b3838"
+        },
+        {
+            "index": 8,
+            "timestamp": 1790591896.1368341,
+            "timestamp_str": "2026-09-28 16:08:16",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 48.0,
+                    "volume": 38,
+                    "packet_rate": 625,
+                    "auth_failures": 7,
+                    "threat": "Botnet DDoS Activity",
+                    "threat_type": "BOTNET",
+                    "risk": 83,
+                    "timestamp": 1790591896.1198888,
+                    "timestamp_str": "2026-09-28 16:08:16",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "CRITICAL",
+                    "ai_severity_color": "#ef4444",
+                    "ai_recommendation": "Apply perimeter rate-limiting (QoS) on IoT gateway. Block abusive IP CIDR subnet.",
+                    "ai_score": 0.0405,
+                    "tx_hash": "0e146975191e6115b646bc46db935b9e128db17e998feafbba4cfda1ec8362a8"
+                }
+            ],
+            "previous_hash": "00d06f31652157c1b3fef347b7166cae5a1ac01ba581811a4e8976797d7b3838",
+            "nonce": 548,
+            "hash": "001237dd72f1634fce47eabf83ecfc392154e71f3eb4f86fa8fb9732d4a6c056"
+        },
+        {
+            "index": 9,
+            "timestamp": 1790591912.222728,
+            "timestamp_str": "2026-09-28 16:08:32",
+            "transactions": [
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 120.7,
+                    "volume": 50,
+                    "packet_rate": 94,
+                    "auth_failures": 4,
+                    "threat": "Spoofing Attempt",
+                    "threat_type": "SPOOFING",
+                    "risk": 79,
+                    "timestamp": 1790591900.1530502,
+                    "timestamp_str": "2026-09-28 16:08:20",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "HIGH",
+                    "ai_severity_color": "#f97316",
+                    "ai_recommendation": "Isolate signal controller. Re-synchronize cryptographic GPS epoch timestamps.",
+                    "ai_score": 0.1274,
+                    "tx_hash": "618aa72c2ce2b722a009402653ab393fe9fbdb2a446273fbfa5b63e8d1f3e7be"
+                },
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 67.2,
+                    "volume": 60,
+                    "packet_rate": 48,
+                    "auth_failures": 9,
+                    "threat": "Repeated Authentication Failure",
+                    "threat_type": "AUTH_FAILURE",
+                    "risk": 79,
+                    "timestamp": 1790591904.16657,
+                    "timestamp_str": "2026-09-28 16:08:24",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "HIGH",
+                    "ai_severity_color": "#f97316",
+                    "ai_recommendation": "Enforce temporary lockout. Rotate MQTT mTLS device certificates.",
+                    "ai_score": 0.0038,
+                    "tx_hash": "498df4167eadd7b510f2610efac92982b4b408cfe2214e03211f664cfbd19bd5"
+                },
+                {
+                    "device_id": "SIG-E515",
+                    "device": "Signal E",
+                    "intersection": "Brooklyn Bridge Approach",
+                    "device_type": "TRAFFIC_LIGHT",
+                    "location": {
+                        "lat": 40.7128,
+                        "lng": -74.006
+                    },
+                    "speed": 59.6,
+                    "volume": 44,
+                    "packet_rate": 79,
+                    "auth_failures": 0,
+                    "threat": "Normal Flow Telemetry",
+                    "threat_type": "NORMAL",
+                    "risk": 24,
+                    "timestamp": 1790591908.19602,
+                    "timestamp_str": "2026-09-28 16:08:28",
+                    "mqtt_published": true,
+                    "ai_anomaly": false,
+                    "ai_severity": "LOW",
+                    "ai_severity_color": "#22c55e",
+                    "ai_recommendation": "Normal operating parameters. Continue continuous telemetry surveillance.",
+                    "ai_score": -0.138,
+                    "tx_hash": "c0d874d09a6110707ecd209ef31a3c20756990088fe0cb199cea7560994de1ef"
+                },
+                {
+                    "device_id": "CAM-C309",
+                    "device": "Camera C",
+                    "intersection": "Times Square Crossing",
+                    "device_type": "SURVEILLANCE_CAMERA",
+                    "location": {
+                        "lat": 40.758,
+                        "lng": -73.9855
+                    },
+                    "speed": 45.1,
+                    "volume": 16,
+                    "packet_rate": 86,
+                    "auth_failures": 1,
+                    "threat": "Normal Flow Telemetry",
+                    "threat_type": "NORMAL",
+                    "risk": 5,
+                    "timestamp": 1790591912.213425,
+                    "timestamp_str": "2026-09-28 16:08:32",
+                    "mqtt_published": true,
+                    "ai_anomaly": true,
+                    "ai_severity": "MEDIUM",
+                    "ai_severity_color": "#eab308",
+                    "ai_recommendation": "Normal operating parameters. Continue continuous telemetry surveillance.",
+                    "ai_score": 0.0425,
+                    "tx_hash": "98d8a620e322bb9b248158af06d9c6cbcfe24c726a63bee1178b1e1c34a54d03"
+                }
+            ],
+            "previous_hash": "001237dd72f1634fce47eabf83ecfc392154e71f3eb4f86fa8fb9732d4a6c056",
+            "nonce": 53,
+            "hash": "003dca612c18a7ffa4176d155f7ed2d0ed24371d6cd96b012aea7ae875651458"
+        }
+    ],
+    "unconfirmed_transactions": [
+        {
+            "device_id": "CAM-C309",
+            "device": "Camera C",
+            "intersection": "Times Square Crossing",
+            "device_type": "SURVEILLANCE_CAMERA",
+            "location": {
+                "lat": 40.758,
+                "lng": -73.9855
+            },
+            "speed": 120.7,
+            "volume": 50,
+            "packet_rate": 94,
+            "auth_failures": 4,
+            "threat": "Spoofing Attempt",
+            "threat_type": "SPOOFING",
+            "risk": 79,
+            "timestamp": 1790591900.1530502,
+            "timestamp_str": "2026-09-28 16:08:20",
+            "mqtt_published": true,
+            "ai_anomaly": true,
+            "ai_severity": "HIGH",
+            "ai_severity_color": "#f97316",
+            "ai_recommendation": "Isolate signal controller. Re-synchronize cryptographic GPS epoch timestamps.",
+            "ai_score": 0.1274,
+            "tx_hash": "618aa72c2ce2b722a009402653ab393fe9fbdb2a446273fbfa5b63e8d1f3e7be"
+        },
+        {
+            "device_id": "CAM-C309",
+            "device": "Camera C",
+            "intersection": "Times Square Crossing",
+            "device_type": "SURVEILLANCE_CAMERA",
+            "location": {
+                "lat": 40.758,
+                "lng": -73.9855
+            },
+            "speed": 67.2,
+            "volume": 60,
+            "packet_rate": 48,
+            "auth_failures": 9,
+            "threat": "Repeated Authentication Failure",
+            "threat_type": "AUTH_FAILURE",
+            "risk": 79,
+            "timestamp": 1790591904.16657,
+            "timestamp_str": "2026-09-28 16:08:24",
+            "mqtt_published": true,
+            "ai_anomaly": true,
+            "ai_severity": "HIGH",
+            "ai_severity_color": "#f97316",
+            "ai_recommendation": "Enforce temporary lockout. Rotate MQTT mTLS device certificates.",
+            "ai_score": 0.0038,
+            "tx_hash": "498df4167eadd7b510f2610efac92982b4b408cfe2214e03211f664cfbd19bd5"
+        },
+        {
+            "device_id": "SIG-E515",
+            "device": "Signal E",
+            "intersection": "Brooklyn Bridge Approach",
+            "device_type": "TRAFFIC_LIGHT",
+            "location": {
+                "lat": 40.7128,
+                "lng": -74.006
+            },
+            "speed": 59.6,
+            "volume": 44,
+            "packet_rate": 79,
+            "auth_failures": 0,
+            "threat": "Normal Flow Telemetry",
+            "threat_type": "NORMAL",
+            "risk": 24,
+            "timestamp": 1790591908.19602,
+            "timestamp_str": "2026-09-28 16:08:28",
+            "mqtt_published": true,
+            "ai_anomaly": false,
+            "ai_severity": "LOW",
+            "ai_severity_color": "#22c55e",
+            "ai_recommendation": "Normal operating parameters. Continue continuous telemetry surveillance.",
+            "ai_score": -0.138,
+            "tx_hash": "c0d874d09a6110707ecd209ef31a3c20756990088fe0cb199cea7560994de1ef"
+        },
+        {
+            "device_id": "CAM-C309",
+            "device": "Camera C",
+            "intersection": "Times Square Crossing",
+            "device_type": "SURVEILLANCE_CAMERA",
+            "location": {
+                "lat": 40.758,
+                "lng": -73.9855
+            },
+            "speed": 45.1,
+            "volume": 16,
+            "packet_rate": 86,
+            "auth_failures": 1,
+            "threat": "Normal Flow Telemetry",
+            "threat_type": "NORMAL",
+            "risk": 5,
+            "timestamp": 1790591912.213425,
+            "timestamp_str": "2026-09-28 16:08:32",
+            "mqtt_published": true,
+            "ai_anomaly": true,
+            "ai_severity": "MEDIUM",
+            "ai_severity_color": "#eab308",
+            "ai_recommendation": "Normal operating parameters. Continue continuous telemetry surveillance.",
+            "ai_score": 0.0425,
+            "tx_hash": "98d8a620e322bb9b248158af06d9c6cbcfe24c726a63bee1178b1e1c34a54d03"
+        }
+    ]
+}

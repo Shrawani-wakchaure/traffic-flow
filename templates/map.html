@@ -3,91 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartFlow | Live Traffic Intelligence</title>
-    <link rel="stylesheet" href="/static/css/index1.css">
-    <link rel="stylesheet" href="/static/css/map.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>TrafficCore | Live Traffic Intelligence &amp; Sensor Map</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <style>
+        #leafletMap {
+            width: 100%;
+            height: 100%;
+            background: #050508;
+        }
+
+        .leaflet-popup-content-wrapper {
+            background: #0f111d;
+            color: #fff;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+        .leaflet-popup-tip {
+            background: #0f111d;
+        }
+
+        .marker-pin {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 15px currentColor;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .marker-pin:hover { transform: scale(1.2); }
+        .pin-normal { background: #2ed573; color: #2ed573; }
+        .pin-warning { background: #ffa502; color: #ffa502; }
+        .pin-critical { background: #ff4757; color: #ff4757; animation: alert-pulse 1.5s infinite; }
+
+        @keyframes alert-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        .feed-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: calc(100vh - 380px);
+            margin-bottom: 20px;
+        }
+        .feed-item {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .feed-item:hover {
+            background: rgba(0, 242, 255, 0.08);
+        }
+    </style>
 </head>
 <body class="map-page">
 
-    <!-- Global Navigation -->
+    <!-- Unified Global Navigation -->
     <nav class="navbar">
-        <div class="logo">Smart<span>Flow</span></div>
+        <div class="logo">
+            <i class="fas fa-shield-halved" style="color: var(--primary); margin-right: 8px;"></i>Traffic<span>Core</span>
+        </div>
         <div class="nav-links">
-            <a href="index1.html"><i class="fas fa-home"></i> Home</a>
-            <a href="#" class="active">Live Map</a>
-            <a href="login.html" class="nav-login">Login</a>
-            <a href="signup.html" class="btn-signup">Sign Up</a>
+            <a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a>
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-gauge-high"></i> SIEM Dashboard</a>
+            <a href="{{ url_for('map_page') }}" class="active"><i class="fas fa-map-location-dot"></i> Live Map</a>
+            <a href="{{ url_for('blockchain_page') }}"><i class="fas fa-link"></i> Blockchain</a>
+            <a href="{{ url_for('reports') }}"><i class="fas fa-file-shield"></i> Reports</a>
+            {% if session.get('user') %}
+                <a href="{{ url_for('user') }}"><i class="fas fa-user"></i> Profile</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-login">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn-signup">Sign Up</a>
+            {% endif %}
         </div>
     </nav>
 
     <main class="dashboard-wrapper">
-        <!-- AI Control Panel (Sidebar) -->
+        <!-- Sidebar Control Panel -->
         <aside class="control-panel">
             <div class="panel-header">
-                <h2>Traffic Intelligence</h2>
+                <h2>Traffic Intelligence Grid</h2>
                 <span class="pulse-indicator"></span> LIVE
             </div>
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <small>Active Sensors</small>
-                    <div class="value">12,842</div>
+                    <small>Active City Nodes</small>
+                    <div class="value" id="mapActiveSensors">5 Online</div>
                 </div>
                 <div class="stat-card">
-                    <small>AI Optimization</small>
+                    <small>AI Threat Engine</small>
                     <div class="value" style="color: #00f2ff;">Active</div>
+                </div>
+                <div class="stat-card">
+                    <small>Avg Speed</small>
+                    <div class="value" id="mapAvgSpeed">52.4 km/h</div>
+                </div>
+                <div class="stat-card">
+                    <small>Total Flow</small>
+                    <div class="value" id="mapTotalVolume">184 vpm</div>
                 </div>
             </div>
 
             <div class="feed-container">
-                <h3>Regional Alerts</h3>
-                <div class="feed-item critical">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <div class="feed-text">
-                        <strong>Bridge St. Blockage</strong>
-                        <p>AI rerouting 450 vehicles...</p>
-                    </div>
-                </div>
-                <div class="feed-item success">
-                    <i class="fas fa-check-circle"></i>
-                    <div class="feed-text">
-                        <strong>Main Expressway</strong>
-                        <p>Flow optimized. Avg speed +15mph</p>
+                <h3 style="font-size: 0.9rem; margin-bottom: 12px; color: #cbd5e1;">Live Regional Telemetry Alerts</h3>
+                <div id="liveAlertFeed">
+                    <div style="text-align: center; color: #64748b; padding: 20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Polling IoT nodes...
                     </div>
                 </div>
             </div>
             
-            <a href="index.html" class="back-home-btn">
-                <i class="fas fa-arrow-left"></i> Return to Homepage
+            <a href="{{ url_for('dashboard') }}" class="back-home-btn">
+                <i class="fas fa-gauge-high"></i> Return to SOC Dashboard
             </a>
         </aside>
 
-        <!-- Map Section -->
+        <!-- Interactive Map Section -->
         <section class="map-viewport">
-            <!-- Map Overlay UI -->
             <div class="map-ui-top">
                 <div class="map-legend-pill">
-                    <span class="dot green"></span> Smooth
-                    <span class="dot orange"></span> Slow
-                    <span class="dot red"></span> Congested
+                    <span class="dot green"></span> Normal Flow
+                    <span class="dot orange"></span> Telemetry Warning
+                    <span class="dot red"></span> Cyber Threat Detected
                 </div>
             </div>
 
-            <!-- The Map Iframe -->
-            <div class="map-wrapper">
-                <iframe 
-                    width="100%" 
-                    height="100%" 
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=-74.05%2C40.69%2C-73.91%2C40.75&amp;layer=mapnik">
-                </iframe>
-            </div>
+            <div id="leafletMap"></div>
 
-            <!-- Aesthetic Overlay -->
             <div class="vignette"></div>
-            <div class="scan-line"></div>
         </section>
     </main>
 
+    <script>
+        let map = null;
+        let markers = {};
+
+        document.addEventListener("DOMContentLoaded", function() {
+            initMap();
+            loadMapNodes();
+            loadMapAlerts();
+            setInterval(loadMapNodes, 3500);
+            setInterval(loadMapAlerts, 3500);
+        });
+
+        function initMap() {
+            // Center around NYC Manhattan traffic corridor
+            map = L.map('leafletMap', {
+                center: [40.7420, -73.9850],
+                zoom: 13,
+                zoomControl: true
+            });
+
+            // CartoDB Dark Matter tiles for cyber-SOC aesthetic
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        async function loadMapNodes() {
+            try {
+                const res = await fetch('/api/map/nodes');
+                if (!res.ok) return;
+                const data = await res.json();
+                const nodes = data.nodes || [];
+
+                nodes.forEach(node => {
+                    let pinClass = "pin-normal";
+                    let iconName = "fa-traffic-light";
+                    if (node.status === "CRITICAL") pinClass = "pin-critical";
+                    else if (node.status === "WARNING") pinClass = "pin-warning";
+
+                    if (node.type === "SURVEILLANCE_CAMERA") iconName = "fa-video";
+                    else if (node.type === "FLOW_SENSOR") iconName = "fa-wifi";
+                    else if (node.type === "SPEED_RADAR") iconName = "fa-gauge";
+
+                    const customIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: `<div class="marker-pin ${pinClass}"><i class="fas ${iconName}" style="color: #fff;"></i></div>`,
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 16]
+                    });
+
+                    const popupContent = `
+                        <div style="font-family: sans-serif; font-size: 13px; line-height: 1.5;">
+                            <strong style="color: #00f2ff; font-size: 14px;">${node.name} (${node.id})</strong><br>
+                            <span style="color: #94a3b8;">${node.intersection}</span>
+                            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 6px 0;">
+                            <strong>Status:</strong> <span style="color: ${node.status_color}; font-weight: bold;">${node.status}</span><br>
+                            <strong>Threat:</strong> ${node.threat}<br>
+                            <strong>Speed:</strong> ${node.speed} km/h | <strong>Volume:</strong> ${node.volume} vpm<br>
+                            <strong>Risk Index:</strong> ${node.risk}%<br>
+                            <small style="color: #64748b;">Telemetry: ${node.last_updated}</small>
+                        </div>
+                    `;
+
+                    if (markers[node.id]) {
+                        markers[node.id].setIcon(customIcon);
+                        markers[node.id].setPopupContent(popupContent);
+                    } else {
+                        const marker = L.marker([node.lat, node.lng], { icon: customIcon }).addTo(map);
+                        marker.bindPopup(popupContent);
+                        markers[node.id] = marker;
+                    }
+                });
+            } catch (e) {
+                console.error("Map nodes error:", e);
+            }
+        }
+
+        async function loadMapAlerts() {
+            try {
+                const [alertsRes, statsRes] = await Promise.all([
+                    fetch('/alerts'),
+                    fetch('/api/stats')
+                ]);
+
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    document.getElementById('mapAvgSpeed').innerText = `${stats.avg_speed} km/h`;
+                    document.getElementById('mapTotalVolume').innerText = `${stats.total_volume} vpm`;
+                    document.getElementById('mapActiveSensors').innerText = `${stats.active_sensors} Online`;
+                }
+
+                if (alertsRes.ok) {
+                    const alerts = await alertsRes.json();
+                    const feedContainer = document.getElementById('liveAlertFeed');
+                    
+                    const recent = alerts.slice(-8).reverse();
+                    if (!recent.length) {
+                        feedContainer.innerHTML = '<div style="color: #64748b;">No recent alerts.</div>';
+                        return;
+                    }
+
+                    feedContainer.innerHTML = recent.map(a => {
+                        const isCritical = a.risk >= 80 || a.ai_severity === "CRITICAL";
+                        const icon = isCritical ? 'fa-triangle-exclamation' : 'fa-check-circle';
+                        const itemClass = isCritical ? 'critical' : 'success';
+                        const lat = a.location ? a.location.lat : null;
+                        const lng = a.location ? a.location.lng : null;
+
+                        return `
+                            <div class="feed-item ${itemClass}" onclick="panToLocation(${lat}, ${lng}, '${a.device_id}')">
+                                <i class="fas ${icon}"></i>
+                                <div class="feed-text">
+                                    <strong>${a.device || 'Traffic Node'} - ${a.threat}</strong>
+                                    <p>${a.intersection || 'Corridor'} | Risk: ${a.risk}% (${a.speed || 50} km/h)</p>
+                                    <small style="color: #64748b;">${a.timestamp_str || ''}</small>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (e) {
+                console.error("Map alerts error:", e);
+            }
+        }
+
+        function panToLocation(lat, lng, deviceId) {
+            if (lat && lng && map) {
+                map.flyTo([lat, lng], 16, { duration: 1.2 });
+                if (markers[deviceId]) {
+                    markers[deviceId].openPopup();
+                }
+            }
+        }
+    </script>
 </body>
 </html>

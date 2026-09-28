@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficCore | Cryptographic Blockchain Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index1.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blockchain-container {
+            padding: 100px 8% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .chain-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chain-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .chain-stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px 25px;
+            flex: 1;
+            min-width: 200px;
+        }
+        .chain-stat-card h4 {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .chain-stat-card .val {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Integrity Banner */
+        .integrity-banner {
+            padding: 16px 24px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .integrity-banner.tampered {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        /* Blockchain Cards Visual Flow */
+        .blocks-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        .block-card {
+            background: #111422;
+            border: 1px solid rgba(0, 242, 255, 0.25);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .block-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .block-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .block-badge {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .hash-row {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+        .hash-label {
+            color: #94a3b8;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            display: inline-block;
+            width: 120px;
+        }
+        .hash-code {
+            color: #38bdf8;
+            background: rgba(0, 242, 255, 0.06);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .tx-list {
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+        .tx-item {
+            font-size: 0.85rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+        }
+        .tx-item:last-child { border-bottom: none; }
+
+        .chain-link-connector {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: -10px 0;
+        }
+
+        .btn-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-chain {
+            background: #1a1e36;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-chain:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-tamper {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+        .btn-tamper:hover { background: #ef4444; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-shield-halved" style="color: var(--primary); margin-right: 8px;"></i>Traffic<span>Core</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">SIEM Dashboard</a>
+            <a href="{{ url_for('map_page') }}">Live Map</a>
+            <a href="{{ url_for('blockchain_page') }}" class="active">Blockchain Ledger</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('user') }}"><i class="fas fa-user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <div class="blockchain-container">
+        <div class="chain-header">
+            <div>
+                <h1 style="font-size: 2rem; margin-bottom: 6px;">
+                    <i class="fas fa-link" style="color: var(--primary); margin-right: 10px;"></i> Cryptographic Audit Ledger
+                </h1>
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    Immutable SHA-256 hash-chained blocks recording all metropolitan traffic alerts and security incidents.
+                </p>
+            </div>
+            <div class="btn-toolbar">
+                <button class="btn-chain" onclick="verifyChain()">
+                    <i class="fas fa-shield-check"></i> Verify Chain Integrity
+                </button>
+                <button class="btn-chain" onclick="minePending()">
+                    <i class="fas fa-cube"></i> Mine Pending Alert
+                </button>
+                <button class="btn-chain btn-tamper" onclick="tamperDemo()">
+                    <i class="fas fa-bug"></i> Test Tamper Defense
+                </button>
+                <button class="btn-chain" onclick="restoreChain()">
+                    <i class="fas fa-wrench"></i> Restore Ledger
+                </button>
+            </div>
+        </div>
+
+        <!-- Integrity Status Banner -->
+        <div id="integrityBanner" class="integrity-banner">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-circle-check" style="font-size: 1.4rem;"></i>
+                <div>
+                    <strong id="bannerTitle">Blockchain Cryptographically Verified</strong>
+                    <div id="bannerDetail" style="font-size: 0.8rem; opacity: 0.9;">All previous block hashes and SHA-256 proofs valid.</div>
+                </div>
+            </div>
+            <span style="font-size: 0.8rem; background: rgba(0,0,0,0.2); padding: 4px 12px; border-radius: 20px;">PoW Difficulty: 2 Leading Zeros</span>
+        </div>
+
+        <!-- Chain Summary Stats -->
+        <div class="chain-stats">
+            <div class="chain-stat-card">
+                <h4>Total Blocks Mined</h4>
+                <div class="val" id="statBlocks">--</div>
+            </div>
+            <div class="chain-stat-card">
+                <h4>Pending Transactions</h4>
+                <div class="val" id="statPending" style="color: var(--warning)">--</div>
+            </div>
+            <div class="chain-stat-card">
+                <h4>Hashing Algorithm</h4>
+                <div class="val" style="color: var(--primary)">SHA-256</div>
+            </div>
+            <div class="chain-stat-card">
+                <h4>Consensus Model</h4>
+                <div class="val" style="color: #38bdf8">Proof of Work</div>
+            </div>
+        </div>
+
+        <!-- Chain Visual Display -->
+        <div id="blocksContainer" class="blocks-flow">
+            <div style="text-align: center; color: #64748b; padding: 40px;">
+                <i class="fas fa-spinner fa-spin"></i> Reading blockchain ledger from disk...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            loadBlockchain();
+            setInterval(loadBlockchain, 4000);
+        });
+
+        async function loadBlockchain() {
+            try {
+                const res = await fetch('/api/blockchain');
+                if (!res.ok) return;
+                const data = await res.json();
+
+                document.getElementById('statBlocks').innerText = data.length;
+                document.getElementById('statPending').innerText = data.unconfirmed_transactions.length;
+
+                const banner = document.getElementById('integrityBanner');
+                const bannerTitle = document.getElementById('bannerTitle');
+                const bannerDetail = document.getElementById('bannerDetail');
+
+                if (data.is_valid) {
+                    banner.className = "integrity-banner";
+                    bannerTitle.innerText = "Blockchain Cryptographically Verified";
+                    bannerDetail.innerText = data.status_message;
+                } else {
+                    banner.className = "integrity-banner tampered";
+                    bannerTitle.innerText = "CRITICAL: Blockchain Tamper Detected!";
+                    bannerDetail.innerText = data.status_message;
+                }
+
+                renderBlocks(data.chain);
+            } catch (e) {
+                console.error("Blockchain load error:", e);
+            }
+        }
+
+        function renderBlocks(chain) {
+            const container = document.getElementById('blocksContainer');
+            if (!chain || !chain.length) return;
+
+            const html = chain.map((block, idx) => {
+                const isGenesis = block.index === 0;
+                const txCount = block.transactions ? block.transactions.length : 0;
+                
+                let txHtml = "";
+                if (block.transactions && block.transactions.length) {
+                    txHtml = block.transactions.map(t => {
+                        const dev = t.device || t.node || 'Central SOC';
+                        const threat = t.threat || t.message || 'Telemetry Event';
+                        const risk = t.risk ? `Risk: ${t.risk}%` : '';
+                        const txHash = t.tx_hash ? `<small style="color: #64748b;">[tx:${t.tx_hash.slice(0, 10)}...]</small>` : '';
+                        return `
+                            <div class="tx-item">
+                                <span><strong style="color: #00f2ff;">${dev}</strong> - ${threat} ${txHash}</span>
+                                <span style="color: #ffa502;">${risk}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                return `
+                    <div class="block-card">
+                        <div class="block-card-header">
+                            <div>
+                                <span class="block-badge">${isGenesis ? 'GENESIS BLOCK #0' : `BLOCK #${block.index}`}</span>
+                                <span style="color: #94a3b8; font-size: 0.85rem; margin-left: 12px;">
+                                    <i class="far fa-clock"></i> ${block.timestamp_str || 'Recently'}
+                                </span>
+                            </div>
+                            <span style="font-size: 0.8rem; color: #a0a0a0;">Nonce: <strong>${block.nonce}</strong></span>
+                        </div>
+
+                        <div class="hash-row">
+                            <span class="hash-label">Block Hash:</span>
+                            <span class="hash-code">${block.hash}</span>
+                        </div>
+
+                        <div class="hash-row">
+                            <span class="hash-label">Previous Hash:</span>
+                            <span class="hash-code" style="color: #a0a0a0;">${block.previous_hash}</span>
+                        </div>
+
+                        <div class="tx-list">
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px;">
+                                <i class="fas fa-receipt"></i> Sealed Transactions (${txCount})
+                            </div>
+                            ${txHtml}
+                        </div>
+                    </div>
+                    ${idx < chain.length - 1 ? '<div class="chain-link-connector"><i class="fas fa-arrows-up-down"></i></div>' : ''}
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        async function verifyChain() {
+            const res = await fetch('/api/blockchain/verify');
+            const data = await res.json();
+            alert(data.message);
+            loadBlockchain();
+        }
+
+        async function minePending() {
+            const res = await fetch('/api/blockchain/mine', { method: "POST" });
+            const data = await res.json();
+            alert(data.message);
+            loadBlockchain();
+        }
+
+        async function tamperDemo() {
+            if (!confirm("This will intentionally alter historical Block #1 data to test cryptographic fraud detection. Continue?")) return;
+            const res = await fetch('/api/blockchain/tamper', { method: "POST" });
+            const data = await res.json();
+            alert(data.message || data.error);
+            loadBlockchain();
+        }
+
+        async function restoreChain() {
+            const res = await fetch('/api/blockchain/restore', { method: "POST" });
+            const data = await res.json();
+            alert(data.message);
+            loadBlockchain();
+        }
+    </script>
+</body>
+</html>
